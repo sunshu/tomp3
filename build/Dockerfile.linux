@@ -23,7 +23,7 @@ COPY . .
 RUN --mount=type=cache,target=/root/.cargo/registry \
     --mount=type=cache,target=/root/.cargo/git \
     --mount=type=cache,target=/app/src-tauri/target \
-    npm run tauri build -- --bundles deb,appimage \
+    npx tauri build --bundles deb,appimage \
  && mkdir -p /out \
  && cp src-tauri/target/release/bundle/deb/*.deb /out/ \
  && cp src-tauri/target/release/bundle/appimage/*.AppImage /out/

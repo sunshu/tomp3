@@ -73,8 +73,8 @@ npm install
 .\ffmpeg-build\build.ps1                    # 两个平台都编
 .\ffmpeg-build\build.ps1 -Target windows    # 只编一个平台
 
-npm run tauri dev      # 开发模式运行
-npm run tauri build    # 打包
+npx tauri dev      # 开发模式运行
+npx tauri build    # 打包
 ```
 
 国内网络慢的话，可以让 Docker 用国内镜像源，并且不走代理：

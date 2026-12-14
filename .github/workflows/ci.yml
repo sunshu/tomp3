@@ -70,12 +70,14 @@ jobs:
             ffmpeg: ffmpeg-windows
             ffmpeg_file: ffmpeg.exe
             sidecar: tomp3-ffmpeg-x86_64-pc-windows-msvc.exe
+            bundle_targets: nsis
           - name: linux
             # Oldest supported runner keeps the glibc requirement of the packages low.
             os: ubuntu-22.04
             ffmpeg: ffmpeg-linux
             ffmpeg_file: ffmpeg
             sidecar: tomp3-ffmpeg-x86_64-unknown-linux-gnu
+            bundle_targets: "deb,appimage"
     runs-on: ${{ matrix.os }}
     env:
       APPIMAGE_EXTRACT_AND_RUN: 1
@@ -86,7 +88,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev libfuse2
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libssl-dev librsvg2-dev patchelf libxdo-dev libfuse2 file
 
       - uses: actions/setup-node@v4
         with:
@@ -134,7 +136,7 @@ jobs:
           cargo test --lib -- --test-threads=1 --nocapture
 
       - name: Package
-        run: npm run tauri build
+        run: npx tauri build --bundles ${{ matrix.bundle_targets }}
 
       - name: Collect artifacts (Windows)
         if: runner.os == 'Windows'
