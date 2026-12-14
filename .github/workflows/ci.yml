@@ -143,10 +143,27 @@ jobs:
         shell: pwsh
         run: |
           $version = (Get-Content src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          $installerDir = 'src-tauri/target/release/bundle/nsis'
+          $sidecar = 'src-tauri/binaries/${{ matrix.sidecar }}'
+          $requiredPaths = @(
+            $installerDir,
+            'src-tauri/target/release/tomp3.exe',
+            $sidecar,
+            'THIRD_PARTY_NOTICES.txt'
+          )
+          foreach ($path in $requiredPaths) {
+            if (-not (Test-Path -LiteralPath $path)) {
+              throw "Required Windows artifact input not found: $path"
+            }
+          }
           New-Item -ItemType Directory -Force dist-release, portable | Out-Null
-          Copy-Item src-tauri/target/release/bundle/nsis/*.exe dist-release/
-          Copy-Item src-tauri/target/release/tomp3.exe portable/toMP3.exe
-          Copy-Item src-tauri/target/release/tomp3-ffmpeg.exe portable/
+          $installers = Get-ChildItem -LiteralPath $installerDir -Filter '*.exe' -File
+          if (-not $installers) {
+            throw "No NSIS installer found in $installerDir"
+          }
+          Copy-Item -LiteralPath $installers.FullName -Destination dist-release/
+          Copy-Item -LiteralPath 'src-tauri/target/release/tomp3.exe' -Destination portable/toMP3.exe
+          Copy-Item -LiteralPath $sidecar -Destination portable/tomp3-ffmpeg.exe
           Copy-Item THIRD_PARTY_NOTICES.txt portable/
           Compress-Archive -Path portable/* -DestinationPath "dist-release/toMP3_${version}_x64_portable.zip"
           Get-ChildItem dist-release
