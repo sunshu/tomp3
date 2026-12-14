@@ -48,7 +48,10 @@ make -j"$JOBS"
 make install
 
 # ---- ffmpeg (minimal) ----
-DEMUXERS="mov matroska avi flv live_flv mpegts mpegps asf wtv ogg rm mxf dv nut \
+# MPEG-PS can leave PES types unknown; raw probes prevent video payloads being read as audio.
+DEMUXERS="mov matroska avi flv live_flv mpegts mpegps mpegvideo h264 hevc m4v \
+  av1 mjpeg_2000 evc vvc aptx loas dvbsub dvbtxt asf \
+  wtv ogg rm mxf dv nut \
   wav w64 aiff caf mp3 aac ac3 eac3 flac dts truehd amr ape wv tta mpc mpc8 xwma"
 
 DECODERS="aac aac_fixed aac_latm mp1 mp1float mp2 mp2float mp3 mp3float \
@@ -62,7 +65,7 @@ DECODERS="aac aac_fixed aac_latm mp1 mp1float mp2 mp2float mp3 mp3float \
   pcm_s32le pcm_s32be pcm_f32le pcm_f32be pcm_f64le pcm_f64be \
   pcm_alaw pcm_mulaw pcm_bluray pcm_dvd pcm_s24daud"
 
-PARSERS="aac aac_latm ac3 dca flac mlp mpegaudio opus vorbis cook gsm amr \
+PARSERS="mpegvideo aac aac_latm ac3 dca flac mlp mpegaudio opus vorbis cook gsm amr \
   sipr dvaudio g723_1 g729 xma"
 
 FILTERS="abuffer abuffersink aformat aresample anull atrim"

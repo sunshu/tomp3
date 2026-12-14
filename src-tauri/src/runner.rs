@@ -13,7 +13,10 @@ pub fn ffmpeg_path() -> PathBuf {
         return p.into();
     }
     let name = format!("tomp3-ffmpeg{}", std::env::consts::EXE_SUFFIX);
-    if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
+    if let Some(dir) = std::env::current_exe()
+        .ok()
+        .and_then(|e| e.parent().map(Path::to_path_buf))
+    {
         let candidate = dir.join(&name);
         if candidate.is_file() {
             return candidate;
@@ -90,9 +93,25 @@ pub fn convert(
         .args(["-hide_banner", "-nostdin", "-y", "-i"])
         .arg(req.input)
         .args(["-map", &format!("0:a:{}", req.track)])
-        .args(["-vn", "-sn", "-dn", "-map_metadata", "0", "-c:a", "libmp3lame"])
+        .args([
+            "-vn",
+            "-sn",
+            "-dn",
+            "-map_metadata",
+            "0",
+            "-c:a",
+            "libmp3lame",
+        ])
         .args(ffmpeg::quality_args(req.quality))
-        .args(["-id3v2_version", "3", "-f", "mp3", "-progress", "pipe:1", "-nostats"])
+        .args([
+            "-id3v2_version",
+            "3",
+            "-f",
+            "mp3",
+            "-progress",
+            "pipe:1",
+            "-nostats",
+        ])
         .arg(&tmp)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -170,7 +189,11 @@ mod tests {
         std::fs::create_dir_all(&out).unwrap();
 
         let mut failures = Vec::new();
-        let mut entries: Vec<_> = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).collect();
+        let mut entries: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .flatten()
+            .map(|e| e.path())
+            .collect();
         entries.sort();
         for input in entries {
             let name = input.file_name().unwrap().to_string_lossy().into_owned();
@@ -181,7 +204,10 @@ mod tests {
                 Err(_) => (None, 0),
             };
             if expect_fail {
-                assert!(probed.is_err() || tracks == 0, "{name}: expected no usable audio");
+                assert!(
+                    probed.is_err() || tracks == 0,
+                    "{name}: expected no usable audio"
+                );
                 continue;
             }
             if tracks == 0 {
@@ -193,8 +219,16 @@ mod tests {
                 let target = out.join(format!("{stem}.t{track}.mp3"));
                 let last = Arc::new(Mutex::new(0.0f64));
                 let l2 = last.clone();
-                let req = Request { input: &input, target: &target, track, quality: "v2", duration };
-                match convert(&req, &AtomicBool::new(false), move |p| *l2.lock().unwrap() = p) {
+                let req = Request {
+                    input: &input,
+                    target: &target,
+                    track,
+                    quality: "v2",
+                    duration,
+                };
+                match convert(&req, &AtomicBool::new(false), move |p| {
+                    *l2.lock().unwrap() = p
+                }) {
                     Ok(Outcome::Done) => {
                         let size = std::fs::metadata(&target).map(|m| m.len()).unwrap_or(0);
                         let re = probe(&target);
@@ -203,14 +237,22 @@ mod tests {
                                 && p.duration.unwrap_or(0.0) > 2.0
                         });
                         if size < 1000 || ok_mp3 != Ok(true) {
-                            failures.push(format!("{name} track {track}: bad output size={size} probe={re:?}"));
+                            failures.push(format!(
+                                "{name} track {track}: bad output size={size} probe={re:?}"
+                            ));
                         }
                         let progress = *last.lock().unwrap();
-                        println!("ok  {name} track {track}: {size} bytes, last progress {progress:.0}%");
+                        println!(
+                            "ok  {name} track {track}: {size} bytes, last progress {progress:.0}%"
+                        );
                     }
                     other => failures.push(format!("{name} track {track}: {other:?}")),
                 }
-                assert!(!target.with_file_name(format!("{stem}.t{track}.mp3.part")).exists());
+                assert!(
+                    !target
+                        .with_file_name(format!("{stem}.t{track}.mp3.part"))
+                        .exists()
+                );
             }
         }
         let _ = std::fs::remove_dir_all(&out);
@@ -222,10 +264,19 @@ mod tests {
         let Some(dir) = testdata() else { return };
         let input = dir.join("h264_aac.mp4");
         let target = std::env::temp_dir().join(format!("tomp3-missing-{}.mp3", std::process::id()));
-        let req = Request { input: &input, target: &target, track: 5, quality: "v2", duration: None };
+        let req = Request {
+            input: &input,
+            target: &target,
+            track: 5,
+            quality: "v2",
+            duration: None,
+        };
         let err = convert(&req, &AtomicBool::new(false), |_| {}).unwrap_err();
         // Wording differs between ffmpeg versions.
-        assert!(err.contains("matches no streams") || err.contains("0:a:5"), "{err}");
+        assert!(
+            err.contains("matches no streams") || err.contains("0:a:5"),
+            "{err}"
+        );
         assert!(!target.exists());
     }
 
@@ -234,7 +285,13 @@ mod tests {
         let Some(dir) = testdata() else { return };
         let input = dir.join("h264_aac.mp4");
         let target = std::env::temp_dir().join(format!("tomp3-cancel-{}.mp3", std::process::id()));
-        let req = Request { input: &input, target: &target, track: 0, quality: "v2", duration: None };
+        let req = Request {
+            input: &input,
+            target: &target,
+            track: 0,
+            quality: "v2",
+            duration: None,
+        };
         let res = convert(&req, &AtomicBool::new(true), |_| {}).unwrap();
         assert_eq!(res, Outcome::Cancelled);
         assert!(!target.exists());

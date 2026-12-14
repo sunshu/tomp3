@@ -122,6 +122,10 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
+      - name: Rust format check
+        working-directory: src-tauri
+        run: cargo fmt -- --check
+
       - name: Rust tests (converts every sample video with the minimal ffmpeg)
         working-directory: src-tauri
         shell: bash

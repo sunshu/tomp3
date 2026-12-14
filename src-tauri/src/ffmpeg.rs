@@ -70,7 +70,11 @@ pub fn parse_audio_streams(stderr: &str) -> Vec<AudioStream> {
                 .unwrap_or_default()
                 .to_string();
             let detail = fields.take(2).collect::<Vec<_>>().join(", ");
-            Some(AudioStream { codec, language, detail })
+            Some(AudioStream {
+                codec,
+                language,
+                detail,
+            })
         })
         .collect()
 }
@@ -109,7 +113,11 @@ pub fn summarize_error(stderr: &str) -> String {
     }
     let start = picked.len().saturating_sub(3);
     let msg = picked[start..].join("\n");
-    if msg.is_empty() { "ffmpeg 执行失败".to_string() } else { msg }
+    if msg.is_empty() {
+        "ffmpeg 执行失败".to_string()
+    } else {
+        msg
+    }
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
@@ -248,7 +256,9 @@ At least one output file must be specified
 
     #[test]
     fn summarizes_missing_stream() {
-        let e = summarize_error("Input #0 ...\nStream map '0:a:0' matches no streams.\nTo ignore this, add a trailing '?' to the map.\nError opening output file x.\n");
+        let e = summarize_error(
+            "Input #0 ...\nStream map '0:a:0' matches no streams.\nTo ignore this, add a trailing '?' to the map.\nError opening output file x.\n",
+        );
         assert!(e.contains("matches no streams"));
     }
 
@@ -271,9 +281,15 @@ At least one output file must be specified
         assert_eq!(plan(Conflict::Skip, &[], &[]), w("clip.mp3"));
         assert_eq!(plan(Conflict::Skip, &["clip.mp3"], &[]), s("clip.mp3"));
         assert_eq!(plan(Conflict::Overwrite, &["clip.mp3"], &[]), w("clip.mp3"));
-        assert_eq!(plan(Conflict::Rename, &["clip.mp3", "clip (1).mp3"], &[]), w("clip (2).mp3"));
+        assert_eq!(
+            plan(Conflict::Rename, &["clip.mp3", "clip (1).mp3"], &[]),
+            w("clip (2).mp3")
+        );
         // Two inputs with the same stem in one batch must not clobber each other.
-        assert_eq!(plan(Conflict::Overwrite, &[], &["clip.mp3"]), w("clip (1).mp3"));
+        assert_eq!(
+            plan(Conflict::Overwrite, &[], &["clip.mp3"]),
+            w("clip (1).mp3")
+        );
         assert_eq!(plan(Conflict::Skip, &[], &["clip.mp3"]), s("clip.mp3"));
     }
 

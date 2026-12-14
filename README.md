@@ -133,4 +133,4 @@ assets/logo.svg         Logo 源文件（用 `npx tauri icon assets/logo.svg` �
 
 ## 许可
 
-自带的 ffmpeg 和 LAME 都使用 LGPL 2.1+ 许可，编译时没有启用任何 GPL 组件，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+FFmpeg 使用 LGPL 2.1+，LAME 3.100 使用 LGPL 2+；构建时禁用了 LAME 中 GPL 许可的 MP3 解码器。详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。

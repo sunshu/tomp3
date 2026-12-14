@@ -38,7 +38,10 @@ mod tests {
     fn uninstall_hook_covers_every_extension() {
         let hooks = include_str!("../windows/hooks.nsh");
         for ext in super::VIDEO_EXTS {
-            assert!(hooks.contains(&format!("TOMP3_DEL_MENU \"{ext}\"")), "hooks.nsh is missing {ext}");
+            assert!(
+                hooks.contains(&format!("TOMP3_DEL_MENU \"{ext}\"")),
+                "hooks.nsh is missing {ext}"
+            );
         }
     }
 }
@@ -68,7 +71,8 @@ mod imp {
             // Without this Explorer hides the entry when more than 15 files are selected.
             key.set_value("MultiSelectModel", &"Player").map_err(err)?;
             let (cmd, _) = key.create_subkey("command").map_err(err)?;
-            cmd.set_value("", &format!("\"{exe}\" \"%1\"")).map_err(err)?;
+            cmd.set_value("", &format!("\"{exe}\" \"%1\""))
+                .map_err(err)?;
         }
         Ok(())
     }
@@ -136,7 +140,11 @@ mod imp {
         let kde = |service_types: bool| {
             format!(
                 "[Desktop Entry]\nType=Service\n{}MimeType=video/*;application/vnd.rn-realmedia;application/vnd.rn-realmedia-vbr;\nActions=tomp3\nX-KDE-Priority=TopLevel\n\n[Desktop Action tomp3]\nName={LABEL}\nIcon=audio-x-generic\nExec={exec}\n",
-                if service_types { "ServiceTypes=KonqPopupMenu/Plugin\nX-KDE-ServiceTypes=KonqPopupMenu/Plugin\n" } else { "" }
+                if service_types {
+                    "ServiceTypes=KonqPopupMenu/Plugin\nX-KDE-ServiceTypes=KonqPopupMenu/Plugin\n"
+                } else {
+                    ""
+                }
             )
         };
         vec![
@@ -152,8 +160,16 @@ mod imp {
                 ),
                 executable: false,
             },
-            Entry { path: data.join("kio/servicemenus/tomp3.desktop"), content: kde(false), executable: true },
-            Entry { path: data.join("kservices5/ServiceMenus/tomp3.desktop"), content: kde(true), executable: true },
+            Entry {
+                path: data.join("kio/servicemenus/tomp3.desktop"),
+                content: kde(false),
+                executable: true,
+            },
+            Entry {
+                path: data.join("kservices5/ServiceMenus/tomp3.desktop"),
+                content: kde(true),
+                executable: true,
+            },
         ]
     }
 
@@ -165,7 +181,8 @@ mod imp {
             }
             std::fs::write(&e.path, &e.content).map_err(fail)?;
             let mode = if e.executable { 0o755 } else { 0o644 };
-            std::fs::set_permissions(&e.path, std::fs::Permissions::from_mode(mode)).map_err(fail)?;
+            std::fs::set_permissions(&e.path, std::fs::Permissions::from_mode(mode))
+                .map_err(fail)?;
         }
         Ok(())
     }
@@ -191,7 +208,10 @@ mod imp {
 
         #[test]
         fn quotes_exec_paths() {
-            assert_eq!(desktop_quote("/opt/my app/to$mp3"), "\"/opt/my app/to\\$mp3\"");
+            assert_eq!(
+                desktop_quote("/opt/my app/to$mp3"),
+                "\"/opt/my app/to\\$mp3\""
+            );
             assert_eq!(sh_quote("/a/it's"), "'/a/it'\\''s'");
         }
     }

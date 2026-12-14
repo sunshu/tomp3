@@ -64,7 +64,11 @@ fn context_menu_status() -> bool {
 
 #[tauri::command]
 fn context_menu_set(enabled: bool) -> Result<bool, String> {
-    if enabled { context_menu::install()? } else { context_menu::uninstall()? }
+    if enabled {
+        context_menu::install()?
+    } else {
+        context_menu::uninstall()?
+    }
     Ok(context_menu::is_installed())
 }
 
@@ -94,7 +98,11 @@ struct ProgressEvent {
 }
 
 #[tauri::command]
-async fn convert(app: AppHandle, jobs: State<'_, Jobs>, job: ConvertJob) -> Result<ConvertResult, String> {
+async fn convert(
+    app: AppHandle,
+    jobs: State<'_, Jobs>,
+    job: ConvertJob,
+) -> Result<ConvertResult, String> {
     let flag = Arc::new(AtomicBool::new(false));
     let id = job.id;
     jobs.cancel.lock().unwrap().insert(id, flag.clone());
@@ -117,7 +125,10 @@ async fn convert(app: AppHandle, jobs: State<'_, Jobs>, job: ConvertJob) -> Resu
     };
 
     let result = match planned {
-        Plan::Skip(p) => Ok(ConvertResult { status: "skipped", output: p.display().to_string() }),
+        Plan::Skip(p) => Ok(ConvertResult {
+            status: "skipped",
+            output: p.display().to_string(),
+        }),
         Plan::Write(target) => {
             let t = target.clone();
             let res = blocking(move || {
@@ -135,9 +146,15 @@ async fn convert(app: AppHandle, jobs: State<'_, Jobs>, job: ConvertJob) -> Resu
                 Ok(match outcome {
                     runner::Outcome::Done => {
                         let _ = app.emit("convert-progress", ProgressEvent { id, percent: 100.0 });
-                        ConvertResult { status: "done", output: t.display().to_string() }
+                        ConvertResult {
+                            status: "done",
+                            output: t.display().to_string(),
+                        }
                     }
-                    runner::Outcome::Cancelled => ConvertResult { status: "cancelled", output: String::new() },
+                    runner::Outcome::Cancelled => ConvertResult {
+                        status: "cancelled",
+                        output: String::new(),
+                    },
                 })
             })
             .await;
