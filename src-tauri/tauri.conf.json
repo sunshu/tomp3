@@ -28,7 +28,7 @@
     "targets": ["nsis", "deb", "appimage"],
     "externalBin": ["binaries/tomp3-ffmpeg"],
     "shortDescription": "从视频中提取音频并保存为 MP3",
-    "category": "AudioVideo",
+    "category": "Video",
     "licenseFile": "../THIRD_PARTY_NOTICES.txt",
     "icon": [
       "icons/32x32.png",
