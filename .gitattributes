@@ -1,0 +1,8 @@
+* text=auto
+# Run inside Linux containers; must keep LF even on Windows checkouts.
+*.sh text eol=lf
+Dockerfile* text eol=lf
+*.nsh text eol=crlf
+*.png binary
+*.ico binary
+*.icns binary

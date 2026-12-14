@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# build outputs
+ffmpeg-build/out/
+ffmpeg-build/*.log
+ffmpeg-build/sources/*
+!ffmpeg-build/sources/.gitkeep
+build/*.log
+release/
+# sidecar binaries are build artifacts (see ffmpeg-build/build.ps1)
+src-tauri/binaries/*
+!src-tauri/binaries/.gitkeep
+
+# local test data and scratch files
+testdata/
+testdata-run/
+/*.png
+/*.log

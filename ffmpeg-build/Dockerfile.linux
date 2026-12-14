@@ -1,0 +1,12 @@
+FROM alpine:3.21 AS build
+# Optional package mirror, e.g. https://mirrors.ustc.edu.cn
+ARG APK_MIRROR=
+RUN if [ -n "$APK_MIRROR" ]; then sed -i "s#https\?://dl-cdn.alpinelinux.org#$APK_MIRROR#" /etc/apk/repositories; fi \
+ && for i in 1 2 3 4 5; do apk add --no-cache build-base nasm curl xz pkgconf && break; sleep 5; done \
+ && command -v gcc
+COPY sources/ /sources/
+COPY build-ffmpeg.sh /build-ffmpeg.sh
+RUN sh /build-ffmpeg.sh linux
+
+FROM scratch
+COPY --from=build /out/ /

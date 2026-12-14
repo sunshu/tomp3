@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1254 1254" xmlns="http://www.w3.org/2000/svg" width="1254" height="1254">
+  <title>toMP3 app icon</title>
+  <desc>A white video film frame transforms into a music note on a blue-to-violet rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile-gradient" x1="0" y1="0" x2="1254" y2="1254" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB" />
+      <stop offset="1" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+
+  <rect x="39" y="39" width="1176" height="1176" rx="260" fill="url(#tile-gradient)" />
+
+  <g transform="rotate(-7 515 515)">
+    <rect x="190" y="240" width="650" height="550" rx="90" fill="#FFFFFF" />
+    <rect x="250" y="365" width="530" height="290" rx="42" fill="url(#tile-gradient)" />
+
+    <rect x="275" y="278" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+    <rect x="418" y="278" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+    <rect x="561" y="278" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+    <rect x="704" y="278" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+
+    <rect x="275" y="684" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+    <rect x="418" y="684" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+    <rect x="561" y="684" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+    <rect x="704" y="684" width="86" height="66" rx="19" fill="url(#tile-gradient)" />
+
+    <path d="M455 438              Q455 419 473 429              L608 505              Q629 517 608 531              L473 612              Q455 623 455 602 Z" fill="#FFFFFF" />
+  </g>
+
+  <path d="M264 849            C282 912 347 955 432 958            L432 921            Q432 904 447 914            L524 944            Q541 951 527 966            L454 1032            Q438 1047 432 1027            L432 997            C343 1001 278 946 258 862            Q255 850 264 849 Z" fill="#A5B4FC" />
+
+  <path d="M652 1071            C594 1071 546 1032 546 981            C546 929 592 890 651 878            C684 871 718 875 747 886            L800 584            C804 559 823 539 849 539            C878 539 907 557 947 586            C994 619 1032 637 1073 633            L1090 631            Q1109 630 1109 649            C1108 705 1074 760 1032 760            C989 760 946 734 911 713            C886 699 865 691 842 691            L809 889            C800 944 795 1000 758 1038            C731 1061 693 1071 652 1071 Z" transform="translate(0 15)" fill="#35149C" opacity="0.28" />
+
+  <path d="M652 1071            C594 1071 546 1032 546 981            C546 929 592 890 651 878            C684 871 718 875 747 886            L800 584            C804 559 823 539 849 539            C878 539 907 557 947 586            C994 619 1032 637 1073 633            L1090 631            Q1109 630 1109 649            C1108 705 1074 760 1032 760            C989 760 946 734 911 713            C886 699 865 691 842 691            L809 889            C800 944 795 1000 758 1038            C731 1061 693 1071 652 1071 Z" fill="#FFFFFF" />
+</svg>

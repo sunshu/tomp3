@@ -1,0 +1,154 @@
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  font-size: 14px;
+  color: #1f2328;
+  background: #f6f7f9;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #d9dde3;
+  --ok: #16a34a;
+  --warn: #b45309;
+  --err: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+button, select {
+  font: inherit;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  color: inherit;
+}
+button:hover:not(:disabled) { border-color: #aeb4bd; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+button.ghost { border-color: transparent; background: transparent; color: #6b7280; }
+select { padding: 4px 8px; }
+
+.toolbar, .settings, .status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.settings { flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
+.settings label { display: flex; align-items: center; gap: 6px; }
+.spacer { flex: 1; }
+.check { cursor: pointer; }
+.check[hidden] { display: none; }
+.check input { margin: 0; }
+
+.out-dir { display: flex; align-items: center; gap: 6px; max-width: 340px; }
+.out-dir[hidden] { display: none; }
+.path {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #4b5563;
+}
+
+main {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 14px;
+}
+
+.empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  color: #6b7280;
+}
+.empty[hidden] { display: none; }
+.empty-icon { font-size: 44px; color: #9ca3af; }
+.empty p { margin: 4px 0; }
+.empty .hint { font-size: 12px; color: #9ca3af; }
+
+#list { list-style: none; margin: 0; padding: 0; }
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.item .name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+.item .meta { font-size: 12px; color: #6b7280; margin-top: 2px; }
+.item .track { margin-top: 6px; font-size: 12px; padding: 2px 6px; }
+.item .label { font-size: 13px; }
+.item .msg {
+  font-size: 12px;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+.item .bar { height: 4px; background: #eef0f3; border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.item .bar > div { height: 100%; width: 0; background: var(--accent); transition: width 0.25s; }
+.item .actions { display: flex; gap: 6px; justify-content: flex-end; min-width: 160px; }
+
+.item.done .label { color: var(--ok); }
+.item.done .bar > div { background: var(--ok); }
+.item.skipped .label { color: var(--warn); }
+.item.failed .label, .item.failed .msg { color: var(--err); }
+.item.cancelled .label { color: #6b7280; }
+
+.status { border-top: 1px solid var(--border); border-bottom: none; font-size: 12px; }
+.muted { color: #9ca3af; }
+.error { color: var(--err); }
+
+#drop-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(37, 99, 235, 0.12);
+  border: 3px dashed var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--accent);
+  pointer-events: none;
+}
+#drop-overlay[hidden] { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root { color: #e5e7eb; background: #17191c; --border: #34383e; }
+  button, select { background: #23262b; }
+  .toolbar, .settings, .status, .item { background: #1f2226; }
+  .item .bar { background: #2b2f35; }
+  .path, .item .meta, .item .msg { color: #9ca3af; }
+}

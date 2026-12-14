@@ -1,0 +1,16 @@
+FROM debian:bookworm AS build
+# Optional package mirror host, e.g. mirrors.ustc.edu.cn
+ARG APT_MIRROR=
+RUN if [ -n "$APT_MIRROR" ]; then sed -i "s#deb.debian.org#$APT_MIRROR#g" /etc/apt/sources.list.d/debian.sources; fi \
+ && apt-get -o Acquire::Retries=5 update \
+ && apt-get -o Acquire::Retries=5 install -y --no-install-recommends \
+    gcc libc6-dev \
+    gcc-mingw-w64-x86-64-win32 binutils-mingw-w64-x86-64 mingw-w64-x86-64-dev \
+    nasm curl ca-certificates xz-utils make pkg-config \
+ && rm -rf /var/lib/apt/lists/*
+COPY sources/ /sources/
+COPY build-ffmpeg.sh /build-ffmpeg.sh
+RUN sh /build-ffmpeg.sh windows
+
+FROM scratch
+COPY --from=build /out/ /

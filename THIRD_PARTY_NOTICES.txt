@@ -1,0 +1,15 @@
+toMP3 bundles a minimal build of FFmpeg (https://ffmpeg.org) with LAME
+(https://lame.sourceforge.io). Both are licensed under the GNU Lesser General
+Public License, version 2.1 or later. The bundled binary was built without any
+GPL or non-free components.
+
+The exact source versions and build configuration are in ffmpeg-build/ of this
+project's source code:
+  - FFmpeg 8.1.4: https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz
+  - LAME 3.100:   https://lame.sourceforge.io
+
+You may replace the bundled tomp3-ffmpeg executable with any other ffmpeg
+build that includes the libmp3lame encoder.
+
+The full text of the LGPL 2.1 is available at
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html

@@ -1,0 +1,10 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+testdata
+testdata-run
+ffmpeg-build/out
+*.log
+*.png
+release

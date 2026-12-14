@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>视频转 MP3</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <button id="add-btn" class="primary">添加视频</button>
+      <button id="start-btn" class="primary" disabled>开始转换</button>
+      <button id="stop-btn" hidden>全部停止</button>
+      <span class="spacer"></span>
+      <button id="clear-done-btn">移除已完成</button>
+      <button id="clear-btn">清空列表</button>
+    </header>
+
+    <section class="settings">
+      <label>
+        输出位置
+        <select id="out-mode">
+          <option value="same">与原视频相同目录</option>
+          <option value="custom">指定目录</option>
+        </select>
+      </label>
+      <span id="out-dir-wrap" class="out-dir" hidden>
+        <span id="out-dir" class="path" title="">未选择</span>
+        <button id="pick-dir-btn">选择…</button>
+      </span>
+      <label>
+        音质
+        <select id="quality">
+          <option value="v0">最高 VBR V0（约 245 kbps）</option>
+          <option value="v2">高 VBR V2（约 190 kbps）</option>
+          <option value="v4">中 VBR V4（约 165 kbps）</option>
+          <option value="cbr320">CBR 320 kbps</option>
+          <option value="cbr192">CBR 192 kbps</option>
+          <option value="cbr128">CBR 128 kbps</option>
+        </select>
+      </label>
+      <label>
+        同名文件
+        <select id="conflict">
+          <option value="skip">跳过</option>
+          <option value="rename">自动重命名</option>
+          <option value="overwrite">覆盖</option>
+        </select>
+      </label>
+      <label>
+        同时转换
+        <select id="parallel">
+          <option value="1">1 个</option>
+          <option value="2">2 个</option>
+          <option value="4">4 个</option>
+          <option value="8">8 个</option>
+        </select>
+      </label>
+      <label class="check" id="ctx-wrap" title="在文件管理器里右键视频文件，就能直接用 toMP3 打开">
+        <input type="checkbox" id="ctx-menu" />
+        添加到右键菜单
+      </label>
+    </section>
+
+    <main id="list-wrap">
+      <div id="empty" class="empty">
+        <div class="empty-icon">♪</div>
+        <p>把视频文件拖到这里，或点击“添加视频”</p>
+        <p class="hint">支持 mp4、mkv、mov、avi、flv、wmv、ts、webm、rmvb 等常见格式</p>
+      </div>
+      <ul id="list"></ul>
+    </main>
+
+    <footer class="status">
+      <span id="summary"></span>
+      <span class="spacer"></span>
+      <span id="ffmpeg-info" class="muted"></span>
+    </footer>
+
+    <div id="drop-overlay" hidden><div>松开鼠标添加文件</div></div>
+  </body>
+</html>
